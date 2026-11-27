@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Memories — TEI '27 Studio Workshop</title>
+  <meta name="description" content="Food Memories: Exploring Intangible Cultural Heritage Through Embodied Storytelling. A studio workshop at TEI '27, Lisbon, Portugal.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Three.js Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Grain Overlay -->
+  <div class="grain-overlay"></div>
+
+  <!-- Navigation -->
+  <nav id="main-nav">
+    <div class="nav-brand">
+      <span class="nav-logo">FM</span>
+      <span class="nav-title">Food Memories</span>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="#about" data-section="about">About</a></li>
+      <li><a href="#activities" data-section="activities">Activities</a></li>
+      <li><a href="#schedule" data-section="schedule">Schedule</a></li>
+      <li><a href="#organisers" data-section="organisers">Organisers</a></li>
+      <li><a href="#participate" data-section="participate" class="nav-cta">Participate</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="section hero-section">
+    <div class="hero-content">
+      <div class="hero-badge">TEI '27 — Studio Workshop</div>
+      <h1 class="hero-title">
+        <span class="title-line" data-delay="0">Food</span>
+        <span class="title-line accent" data-delay="1">Memories</span>
+      </h1>
+      <p class="hero-subtitle">Exploring Intangible Cultural Heritage<br>Through Embodied Storytelling</p>
+      <div class="hero-meta">
+        <div class="meta-item">
+          <span class="meta-label">When</span>
+          <span class="meta-value">January 24–27, 2027</span>
+        </div>
+        <div class="meta-divider"></div>
+        <div class="meta-item">
+          <span class="meta-label">Where</span>
+          <span class="meta-value">Lisbon, Portugal</span>
+        </div>
+        <div class="meta-divider"></div>
+        <div class="meta-item">
+          <span class="meta-label">Format</span>
+          <span class="meta-value">Full-day, Hands-on</span>
+        </div>
+      </div>
+      <a href="#about" class="hero-scroll-cta">
+        <span>Discover more</span>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M19 12l-7 7-7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <div class="hero-floating-elements">
+      <div class="floating-card card-1">
+        <img src="src/img/relish3.jpg" alt="Illustrated food ingredients" loading="lazy">
+      </div>
+      <div class="floating-card card-2">
+        <img src="src/img/relish2.jpg" alt="Food collage art" loading="lazy">
+      </div>
+      <div class="floating-card card-3">
+        <img src="src/img/relish9.jpg" alt="Handwritten recipe" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-label">About the Studio</span>
+        <h2 class="section-title">A smell or a taste can bring back a grandmother's kitchen</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p class="lead-text">Food is one of the most powerful ways we remember. Yet in HCI and tangible interaction, food is mostly studied in terms of efficiency, nutrition, or eating habits — and much less as a means of remembering.</p>
+          <p>This studio is a full-day, hands-on workshop for 10–15 participants to explore food memories and culinary heritage through the body and the senses. Participants share dishes that matter to them, make visual maps of the people, places, and rituals around them, and imagine "future recipes" for 50 to 100 years from now.</p>
+          <p>Participants leave with a method they can adapt for their own research, teaching, or community work.</p>
+        </div>
+
+        <div class="about-visual">
+          <div class="paper-stack">
+            <div class="paper-card paper-back">
+              <img src="src/img/relish10.jpg" alt="Illustrated recipe art" loading="lazy">
+            </div>
+            <div class="paper-card paper-front">
+              <img src="src/img/relish4.jpg" alt="Vintage casserole illustration" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Themes -->
+      <div class="themes-row">
+        <div class="theme-card" data-theme="embodied">
+          <div class="theme-icon">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.5"/><path d="M20 8c-2 4-6 6-6 12a6 6 0 1012 0c0-6-4-8-6-12z" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          </div>
+          <h3>Embodied</h3>
+          <p>Memories activated through tacit, non-verbal activities of preparing a dish</p>
+        </div>
+        <div class="theme-card" data-theme="sensory">
+          <div class="theme-icon">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="16" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M12 28c0-4 3.6-8 8-8s8 4 8 8" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+          <h3>Sensory</h3>
+          <p>Exploring taste, smell, texture, colour, and the emotions they evoke</p>
+        </div>
+        <div class="theme-card" data-theme="speculative">
+          <div class="theme-icon">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.5"/><path d="M14 26l6-16 6 16M16 22h8" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+          <h3>Speculative</h3>
+          <p>Imagining future recipes and culinary heritage 50–100 years from now</p>
+        </div>
+        <div class="theme-card" data-theme="community">
+          <div class="theme-icon">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.5"/><circle cx="15" cy="16" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="25" cy="16" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M10 28c0-3 2-6 5-6h2m8 6c0-3-2-6-5-6h-2" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+          <h3>Community</h3>
+          <p>Building relational knowledge through shared food stories and traditions</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Activities Section -->
+  <section id="activities" class="section section-alt">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-label">Workshop Modules</span>
+        <h2 class="section-title">What You'll Experience</h2>
+      </div>
+
+      <div class="activities-timeline">
+        <!-- Module 1 -->
+        <div class="module-block">
+          <div class="module-label">Module One</div>
+          <h3 class="module-title">Remembering Through Food</h3>
+
+          <div class="activity-card" data-activity="memory">
+            <div class="activity-number">01</div>
+            <div class="activity-content">
+              <h4>Memory Activation</h4>
+              <p>Share a particular dish, recipe, or moment of conviviality that holds meaning for you. The session begins with facilitators introducing themselves and inviting participants into a safe space.</p>
+              <div class="activity-prompt">
+                <span class="prompt-label">Prompt</span>
+                <em>"Share with the group your favourite food, dish, or ingredient."</em>
+              </div>
+              <span class="activity-duration">10 min</span>
+            </div>
+          </div>
+
+          <div class="activity-card" data-activity="map">
+            <div class="activity-number">02</div>
+            <div class="activity-content">
+              <h4>Food Memory Map</h4>
+              <p>Create a visual map of food, people, places, and rituals. Using large sheets of paper, spare food magazines, markers, pens, Post-it notes, scissors, and glue — work in pairs to find common ground.</p>
+              <div class="activity-prompt">
+                <span class="prompt-label">Prompts</span>
+                <em>"Where did these foods appear?"; "How did they look, smell, feel, or sound?"; "How did they make you feel?"</em>
+              </div>
+              <span class="activity-duration">30 min</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 2 -->
+        <div class="module-block">
+          <div class="module-label">Module Two</div>
+          <h3 class="module-title">Envisioning Culinary Futures</h3>
+
+          <div class="activity-card" data-activity="sensory">
+            <div class="activity-number">03</div>
+            <div class="activity-content">
+              <h4>Sensory Writing & Everyday Eating</h4>
+              <p>Write a narrative that describes the sensory details of your food memory. Then join a facilitated discussion on "Everyday Eating" — linking past memories to present food habits.</p>
+              <div class="activity-prompt">
+                <span class="prompt-label">Prompts</span>
+                <em>"How would you describe its taste, smell, texture, or colour?"; "What emotions or stories surround it?"</em>
+              </div>
+              <span class="activity-duration">90 min</span>
+            </div>
+          </div>
+
+          <div class="activity-card" data-activity="future">
+            <div class="activity-number">04</div>
+            <div class="activity-content">
+              <h4>Future Recipe</h4>
+              <p>Work in groups to identify common ingredients in your stories and imagine how a shared recipe might evolve 50 to 100 years into the future. Draft adaptation strategies for environmental or cultural challenges.</p>
+              <div class="activity-prompt">
+                <span class="prompt-label">Prompts</span>
+                <em>"What dish or ingredient appears across several stories?"; "What social, cultural, or environmental changes could affect it?"</em>
+              </div>
+              <span class="activity-duration">60 min</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Materials -->
+      <div class="materials-section">
+        <h3 class="materials-title">Materials to Explore</h3>
+        <div class="materials-grid">
+          <div class="material-item">
+            <span class="material-emoji">✂️</span>
+            <span class="material-name">Crafting Materials</span>
+            <span class="material-desc">Paper, magazines, markers, glue, scissors</span>
+          </div>
+          <div class="material-item">
+            <span class="material-emoji">🃏</span>
+            <span class="material-name">Sensory Vocabulary Cards</span>
+            <span class="material-desc">Texture, aroma, taste, shape, colour</span>
+          </div>
+          <div class="material-item">
+            <span class="material-emoji">📋</span>
+            <span class="material-name">Future Recipe Templates</span>
+            <span class="material-desc">Original dish, challenges, adaptations</span>
+          </div>
+          <div class="material-item">
+            <span class="material-emoji">📱</span>
+            <span class="material-name">Companion App</span>
+            <span class="material-desc">Digital facilitation and artefact collection</span>
+          </div>
+        </div>
+
+        <!-- Interactive Sensory Prompt Card Deck -->
+        <div class="sensory-playground">
+          <div class="playground-header">
+            <span class="section-label">Interactive Preview</span>
+            <h4>Try a Sensory Vocabulary Prompt</h4>
+            <p>During the workshop, participants use sensory cards to articulate non-verbal food memories. Draw a card below to explore.</p>
+          </div>
+          <div class="playground-controls">
+            <div class="sense-tabs" role="tablist" aria-label="Sensory categories">
+              <button class="sense-tab active" data-sense="taste" role="tab" aria-selected="true">Taste</button>
+              <button class="sense-tab" data-sense="aroma" role="tab" aria-selected="false">Aroma</button>
+              <button class="sense-tab" data-sense="texture" role="tab" aria-selected="false">Texture</button>
+              <button class="sense-tab" data-sense="colour" role="tab" aria-selected="false">Colour</button>
+              <button class="sense-tab" data-sense="shape" role="tab" aria-selected="false">Shape</button>
+            </div>
+          </div>
+          <div class="sensory-card-stage">
+            <div class="sensory-card" id="sensory-card" tabindex="0" role="button" aria-label="Draw next sensory prompt card">
+              <div class="sensory-card-inner">
+                <span class="sensory-card-category" id="card-category">Taste</span>
+                <p class="sensory-card-word" id="card-word">Bittersweet &amp; Earthy</p>
+                <p class="sensory-card-prompt" id="card-prompt">"Think of a dish whose flavour changed as you grew older. What lingered on your tongue?"</p>
+                <span class="sensory-card-hint">Click card to draw another prompt →</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schedule Section -->
+  <section id="schedule" class="section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-label">Programme</span>
+        <h2 class="section-title">Full-Day Schedule</h2>
+        <p class="section-desc">January 24, 2027 — 09:30 to 17:00</p>
+      </div>
+
+      <div class="schedule-table">
+        <div class="schedule-row schedule-header-row">
+          <span class="schedule-time">Time</span>
+          <span class="schedule-activity">Activity</span>
+          <span class="schedule-desc">Description</span>
+        </div>
+
+        <div class="schedule-row" data-type="activity">
+          <span class="schedule-time">09:30 – 09:50</span>
+          <span class="schedule-activity">Welcome & Framing</span>
+          <span class="schedule-desc">Overview of the workshop and community participation agreements</span>
+        </div>
+        <div class="schedule-row" data-type="activity">
+          <span class="schedule-time">09:50 – 10:00</span>
+          <span class="schedule-activity">Memory Activation</span>
+          <span class="schedule-desc">Introduce yourself through a dish that holds meaning</span>
+        </div>
+        <div class="schedule-row" data-type="activity">
+          <span class="schedule-time">10:00 – 10:45</span>
+          <span class="schedule-activity">Food Memory Map</span>
+          <span class="schedule-desc">Pair-based visual maps linking foods, people, places, and rituals</span>
+        </div>
+        <div class="schedule-row" data-type="break">
+          <span class="schedule-time">10:45 – 11:00</span>
+          <span class="schedule-activity">☕ Break</span>
+          <span class="schedule-desc"></span>
+        </div>
+        <div class="schedule-row" data-type="activity">
+          <span class="schedule-time">11:00 – 12:00</span>
+          <span class="schedule-activity">Sensory Writing</span>
+          <span class="schedule-desc">Individual narrative writing focused on sensory details, emotions, and contexts</span>
+        </div>
+        <div class="schedule-row" data-type="activity">
+          <span class="schedule-time">12:00 – 12:30</span>
+          <span class="schedule-activity">Everyday Eating Reflection</span>
+          <span class="schedule-desc">Facilitated group discussion on current food habits and evolving traditions</span>
+        </div>
+        <div class="schedule-row" data-type="break">
+          <span class="schedule-time">12:30 – 14:00</span>
+          <span class="schedule-activity">🍽 Lunch Break</span>
+          <span class="schedule-desc"></span>
+        </div>
+        <div class="schedule-row" data-type="activity">
+          <span class="schedule-time">14:00 – 15:00</span>
+          <span class="schedule-activity">Future Recipe</span>
+          <span class="schedule-desc">Group speculative recipe adapting shared food themes for future contexts</span>
+        </div>
+        <div class="schedule-row" data-type="activity">
+          <span class="schedule-time">15:00 – 15:30</span>
+          <span class="schedule-activity">Companion App Demo</span>
+          <span class="schedule-desc">Technical demo and discussion on digital tools for workshop facilitation</span>
+        </div>
+        <div class="schedule-row" data-type="break">
+          <span class="schedule-time">16:00 – 16:30</span>
+          <span class="schedule-activity">☕ Afternoon Break</span>
+          <span class="schedule-desc"></span>
+        </div>
+        <div class="schedule-row" data-type="activity">
+          <span class="schedule-time">16:30 – 17:00</span>
+          <span class="schedule-activity">Synthesis & Closing</span>
+          <span class="schedule-desc">Group reflection, collection of artefacts, final discussion, and feedback</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Learning Goals Section -->
+  <section id="goals" class="section section-alt">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-label">What You'll Gain</span>
+        <h2 class="section-title">Learning Goals</h2>
+      </div>
+
+      <div class="goals-grid">
+        <div class="goal-card">
+          <span class="goal-number">01</span>
+          <p>Identify and articulate elements of your own <strong>culinary heritage</strong>, including memories, rituals, and practices transmitted through family or community.</p>
+        </div>
+        <div class="goal-card">
+          <span class="goal-number">02</span>
+          <p>Apply strategies for <strong>tracing and documenting</strong> culinary heritage, including sensory description, memory mapping, and narrative reconstruction.</p>
+        </div>
+        <div class="goal-card">
+          <span class="goal-number">03</span>
+          <p>Develop <strong>relational knowledge</strong> by understanding food traditions of other participants, reflecting on similarities and shared cultural traditions.</p>
+        </div>
+        <div class="goal-card">
+          <span class="goal-number">04</span>
+          <p>Engage in <strong>speculative and creative thinking</strong> about future food practices, sustainability, and emerging culinary rituals.</p>
+        </div>
+        <div class="goal-card">
+          <span class="goal-number">05</span>
+          <p>Critically assess the role of a <strong>digital companion</strong> in embodied settings, identifying where it supports or disturbs spatial and social dimensions.</p>
+        </div>
+        <div class="goal-card">
+          <span class="goal-number">06</span>
+          <p><strong>Adapt the methodology</strong> for new contexts, such as education, integration programs, or arts-based practices.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Organisers Section -->
+  <section id="organisers" class="section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-label">The Team</span>
+        <h2 class="section-title">Organisers</h2>
+      </div>
+
+      <div class="organisers-grid">
+        <div class="organiser-card">
+          <div class="organiser-avatar">LS</div>
+          <h4>Luiz Sachser</h4>
+          <p class="organiser-affiliation">ITI / LARSyS, Instituto Superior Técnico<br>Universidade de Lisboa</p>
+          <a href="mailto:luiz.sachser@tecnico.ulisboa.pt" class="organiser-email">luiz.sachser@tecnico.ulisboa.pt</a>
+        </div>
+        <div class="organiser-card">
+          <div class="organiser-avatar">DP</div>
+          <h4>Diana Pimentel</h4>
+          <p class="organiser-affiliation">ITI / LARSyS, Instituto Superior Técnico<br>Universidade de Lisboa</p>
+          <a href="mailto:diana.pimentel@tecnico.ulisboa.pt" class="organiser-email">diana.pimentel@tecnico.ulisboa.pt</a>
+        </div>
+        <div class="organiser-card">
+          <div class="organiser-avatar">JV</div>
+          <h4>Janita Van Dyk</h4>
+          <p class="organiser-affiliation">School of Modern Languages & Cultures<br>Durham University</p>
+          <a href="mailto:janita.g.van-dyk@durham.ac.uk" class="organiser-email">janita.g.van-dyk@durham.ac.uk</a>
+        </div>
+        <div class="organiser-card">
+          <div class="organiser-avatar">RS</div>
+          <h4>Rosi Song</h4>
+          <p class="organiser-affiliation">School of Modern Languages & Cultures<br>Durham University</p>
+          <a href="mailto:rosi.song@durham.ac.uk" class="organiser-email">rosi.song@durham.ac.uk</a>
+        </div>
+        <div class="organiser-card">
+          <div class="organiser-avatar">AE</div>
+          <h4>Augusto Esteves</h4>
+          <p class="organiser-affiliation">ITI / LARSyS, Instituto Superior Técnico<br>Universidade de Lisboa</p>
+          <a href="mailto:augusto.esteves@tecnico.ulisboa.pt" class="organiser-email">augusto.esteves@tecnico.ulisboa.pt</a>
+        </div>
+        <div class="organiser-card">
+          <div class="organiser-avatar">SR</div>
+          <h4>Sacramento Roselló-Martinez</h4>
+          <p class="organiser-affiliation">Georgetown University<br>Washington DC, USA</p>
+          <a href="mailto:sr1609@georgetown.edu" class="organiser-email">sr1609@georgetown.edu</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action / Participate -->
+  <section id="participate" class="section section-cta">
+    <div class="section-container">
+      <div class="cta-content">
+        <span class="section-label">Join Us</span>
+        <h2 class="cta-title">Bring Your Food Memory to Lisbon</h2>
+        <p class="cta-text">We're looking for 10–15 participants from HCI, design, food studies, cultural heritage, and related fields. Whether you're a researcher, practitioner, educator, or student — if food memories matter to you, we'd love to have you at the table.</p>
+
+        <div class="cta-details">
+          <div class="cta-detail">
+            <span class="cta-detail-label">Conference</span>
+            <span class="cta-detail-value">TEI '27 — 21st International Conference on Tangible, Embedded, and Embodied Interaction</span>
+          </div>
+          <div class="cta-detail">
+            <span class="cta-detail-label">Dates</span>
+            <span class="cta-detail-value">January 24–27, 2027</span>
+          </div>
+          <div class="cta-detail">
+            <span class="cta-detail-label">Location</span>
+            <span class="cta-detail-value">Lisbon, Portugal</span>
+          </div>
+          <div class="cta-detail">
+            <span class="cta-detail-label">Format</span>
+            <span class="cta-detail-value">Full-day, in-person, hands-on studio (09:30 – 17:00)</span>
+          </div>
+          <div class="cta-detail">
+            <span class="cta-detail-label">Participants</span>
+            <span class="cta-detail-value">10–15 people</span>
+          </div>
+        </div>
+
+        <div class="cta-actions">
+          <a href="mailto:luiz.sachser@tecnico.ulisboa.pt?subject=Food%20Memories%20TEI%2027%20-%20Participation%20Interest" class="cta-button">
+            Express Interest
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="src/TEI_2027_Food_Memories_Studio_camera_ready.pdf" target="_blank" rel="noopener" class="cta-button cta-button-secondary">
+            Read Studio Proposal (PDF)
+          </a>
+          <button type="button" id="copy-citation-btn" class="cta-button cta-button-ghost">
+            Copy BibTeX
+          </button>
+        </div>
+        <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-logo">Food Memories</span>
+          <p>Part of the RELISH project — Reframing European Gastronomy Legacy through Innovation, Sustainability, and Heritage.</p>
+        </div>
+        <div class="footer-links-group">
+          <h5>Navigate</h5>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#activities">Activities</a></li>
+            <li><a href="#schedule">Schedule</a></li>
+            <li><a href="#organisers">Organisers</a></li>
+            <li><a href="#participate">Participate</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-group">
+          <h5>Conference</h5>
+          <ul>
+            <li><a href="https://tei.acm.org/2027/" target="_blank" rel="noopener">TEI '27 Website</a></li>
+            <li><a href="https://dl.acm.org/" target="_blank" rel="noopener">ACM Digital Library</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-funding">
+          <p>Funded by the European Union's Horizon Europe programme — RELISH project (101177427), and by Fundação para a Ciência e a Tecnologia.</p>
+        </div>
+        <p class="footer-copyright">© 2027 Food Memories Studio. TEI '27, Lisbon.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
