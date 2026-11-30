@@ -1561,6 +1561,25 @@ a:hover {
   color: var(--fm-cream);
 }
 
+.apply-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.apply-step h4 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--fm-cream);
+  margin-bottom: var(--space-2);
+}
+
+.apply-step+.apply-step {
+  padding-top: var(--space-4);
+  border-top: 1px solid rgba(213, 163, 77, 0.18);
+}
+
 /* Footer institutional logos */
 .footer-institutions {
   display: flex;
