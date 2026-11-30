@@ -1445,13 +1445,21 @@ a:hover {
 
 
 /* ---------- Updates: Navbar RELISH Logo, Hero Call Title, Organiser Photos, Participation & Institutional Logos ---------- */
-.nav-relish-logo {
+.nav-logos {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.nav-relish-logo,
+.nav-tei-logo {
   display: inline-flex;
   align-items: center;
   transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
-.nav-relish-logo:hover {
+.nav-relish-logo:hover,
+.nav-tei-logo:hover {
   transform: translateY(-1px);
   opacity: 0.92;
 }
@@ -1586,10 +1594,19 @@ a:hover {
   }
 }
 
-.nav-relish-logo img {
+.nav-relish-logo img,
+.nav-tei-logo img {
   height: 32px;
   width: auto;
   display: block;
+}
+
+@media (max-width: 768px) {
+  .nav-logos {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
 }
 
 .institution-logo img {
